@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine? 💘</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+      max-width: 90%;
+      min-width: 300px;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      margin-right: 15px;
+    }
+
+    #thinkBtn {
+      background: #ffd6e0;
+      color: #ff4d6d;
+      position: absolute;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #ff4d6d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>Will you be my Valentine? 💕</h1>
+
+    <button id="yesBtn">Yes 💖</button>
+    <button id="thinkBtn">Think Twice 🤔</button>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <!-- Music -->
+  <audio id="loveSong" src="radiance.mp3"></audio>
+
+  <script>
+    const thinkBtn = document.getElementById("thinkBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+    const card = document.getElementById("card");
+    const song = document.getElementById("loveSong");
+
+    let yesScale = 1;
+
+    function moveButton() {
+      const cardRect = card.getBoundingClientRect();
+
+      const x = Math.random() * (cardRect.width - thinkBtn.offsetWidth);
+      const y = Math.random() * (cardRect.height - thinkBtn.offsetHeight);
+
+      thinkBtn.style.left = x + "px";
+      thinkBtn.style.top = y + "px";
+
+      // Grow YES button
+      yesScale += 0.15;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      message.textContent = "The YES is getting harder to ignore 👀💖";
+    }
+
+    thinkBtn.addEventListener("mouseover", moveButton);
+    thinkBtn.addEventListener("click", moveButton);
+
+    yesBtn.addEventListener("click", () => {
+      // Play music with smooth fade-in
+      song.volume = 0;
+      song.loop = true;
+      song.play();
+
+      let vol = 0;
+      const fade = setInterval(() => {
+        if (vol < 0.7) {
+          vol += 0.05;
+          song.volume = vol;
+        } else {
+          clearInterval(fade);
+        }
+      }, 200);
+
+      card.innerHTML = `
+        <h1>YAYYY!!! 💘💘💘</h1>
+        <p style="font-size:22px; color:#ff4d6d;">
+          My heart is radiating right now ✨❤️<br>
+          Happy Valentine’s Day 😘
+        </p>
+      `;
+    });
+  </script>
+
+</body>
+</html>
